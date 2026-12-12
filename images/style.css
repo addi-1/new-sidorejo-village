@@ -1,0 +1,726 @@
+
+/* DESAIN DASAR WEBSITE */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7f4;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* BAGIAN JUDUL */
+
+
+/* HEADER PREMIUM NEW SIDOREJO VILLAGE */
+
+header {
+    background: linear-gradient(135deg, #102a43, #174b70);
+    color: #ffffff;
+    text-align: center;
+    padding: 65px 20px;
+    border-bottom: 4px solid #d4af57;
+}
+
+header h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+header h2 {
+    color: #e8d49b;
+    font-size: clamp(17px, 3vw, 22px);
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #ffffff;
+    font-size: 15px;
+    letter-spacing: 1px;
+    margin-top: 8px;
+}
+
+/* PENYESUAIAN HEADER UNTUK HP */
+@media (max-width: 600px) {
+    header {
+        padding: 45px 15px;
+    }
+
+    header h1 {
+        letter-spacing: 1px;
+    }
+}
+
+
+/* BAGIAN KONTEN */
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h2 {
+    color: #17365d;
+    margin-bottom: 15px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+/* KARTU PILIHAN RUMAH */
+
+
+/* KATALOG PILIHAN RUMAH */
+
+.house-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.house-card {
+    background-color: white;
+    padding: 20px;
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+    border-left: 5px solid #c5a45b;
+}
+
+/* FOTO RUMAH */
+
+.house-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+/* TAMPILAN HP */
+
+@media (max-width: 700px) {
+    .house-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* PETA LOKASI PERUMAHAN */
+
+.map-container {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+    height: 400px;
+}
+
+/* MENU NAVIGASI PREMIUM */
+
+.navbar {
+    background-color: #123D30;
+    padding: 15px 25px;
+    border-bottom: 3px solid #B89A58;
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    line-height: 1.1;
+}
+
+.logo small {
+    display: block;
+    color: #E5D4A2;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #E5D4A2;
+}
+
+/* NAVIGASI UNTUK HP */
+
+@media (max-width: 700px) {
+    .nav-container {
+        flex-direction: column;
+    }
+
+    .nav-menu {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+/* SCROLL HALUS */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* JARAK SAAT MENU DIKLIK */
+
+#beranda,
+#pilihan-rumah,
+#lokasi,
+#kontak {
+    scroll-margin-top: 20px;
+}
+
+/* IKON DAN TOMBOL WHATSAPP */
+.svg-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.whatsapp-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.whatsapp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.whatsapp-button:hover {
+    background-color: #1ebe5d;
+}
+
+/* TOMBOL WHATSAPP MENGAMBANG */
+.whatsapp-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    text-decoration: none;
+}
+
+.whatsapp-float .whatsapp-icon {
+    width: 40px;
+    height: 40px;
+}
+
+@media (max-width: 600px) {
+    .whatsapp-float {
+        right: 16px;
+        bottom: 16px;
+        width: 55px;
+        height: 55px;
+    }
+
+    .whatsapp-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* MEMPERINDAH KARTU PILIHAN RUMAH */
+
+.house-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.house-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 24px rgba(0, 0, 0, 0.13);
+}
+
+.house-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.house-card h3 {
+    color: #17365d;
+    margin-top: 18px;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.house-card .price {
+    color: #c28b25;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 14px 0;
+}
+
+/* 
+/* TAMPILAN FOTO RUMAH */
+.house-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: unset;
+    background-color: transparent;
+    border-radius: 10px;
+}
+}
+
+/* PENYESUAIAN UNTUK LAYAR HP */
+@media (max-width: 600px) {
+    .house-image {
+        height: 210px;
+    }
+}
+/* UKURAN FOTO KEDUA PILIHAN RUMAH */
+.house-image {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .house-image {
+        height: 200px;
+    }
+}
+
+/* UKURAN FOTO KEDUA PILIHAN RUMAH */
+.house-image {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .house-image {
+        height: 200px;
+    }
+}
+
+/* TOMBOL PILIHAN RUMAH DI HALAMAN DEPAN */
+
+.hero-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 14px 25px;
+    background-color: #d4af57;
+    color: #102a43;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #e8d49b;
+    transform: translateY(-2px);
+}
+
+
+/* DESAIN PREMIUM INFORMASI RUMAH SUBSIDI */
+
+#spesifikasi-subsidi {
+    background-color: #ffffff;
+    color: #263445;
+    padding: 35px 25px;
+    margin: 30px auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+}
+
+#spesifikasi-subsidi h2 {
+    color: #17365d;
+    text-align: center;
+    font-size: 25px;
+    border-bottom: 3px solid #d4af57;
+    padding-bottom: 15px;
+}
+
+#spesifikasi-subsidi h3 {
+    color: #17365d;
+    margin-top: 25px;
+    font-size: 19px;
+}
+
+#spesifikasi-subsidi p {
+    color: #364152;
+    line-height: 1.7;
+}
+
+#spesifikasi-subsidi ul {
+    padding-left: 25px;
+    color: #263445;
+}
+
+#spesifikasi-subsidi li {
+    padding: 7px 0;
+    border-bottom: 1px solid #eeeeee;
+    line-height: 1.5;
+}
+
+#spesifikasi-subsidi table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    color: #263445;
+}
+
+#spesifikasi-subsidi th {
+    background-color: #17365d;
+    color: #ffffff;
+    padding: 13px 10px;
+    text-align: left;
+}
+
+#spesifikasi-subsidi td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #dddddd;
+    background-color: #ffffff;
+}
+
+#spesifikasi-subsidi tr:nth-child(even) td {
+    background-color: #f3f6fa;
+}
+
+@media (max-width: 600px) {
+    #spesifikasi-subsidi {
+        padding: 22px 15px;
+    }
+
+    #spesifikasi-subsidi h2 {
+        font-size: 21px;
+    }
+
+    #spesifikasi-subsidi table {
+        font-size: 13px;
+    }
+}
+
+/* IDENTITAS WARNA WEBSITE NEW SIDOREJO VILLAGE */
+
+/* WARNA DASAR HALAMAN */
+body {
+    background-color: #f5f7fa;
+    color: #263445;
+}
+
+/* BAGIAN UTAMA WEBSITE */
+main.container {
+    color: #263445;
+}
+
+/* SEMUA BAGIAN INFORMASI */
+main.container > section {
+    background-color: #ffffff;
+    color: #263445;
+    padding: 25px;
+    margin: 25px auto;
+    border-radius: 12px;
+}
+
+/* JUDUL DAN SUBJUDUL */
+main.container h2,
+main.container h3 {
+    color: #17365d;
+}
+
+/* TULISAN DAN DESKRIPSI */
+main.container p,
+main.container li,
+main.container td {
+    color: #364152;
+    line-height: 1.7;
+}
+
+/* MENU NAVIGASI */
+.nav-menu {
+    background-color: #102a43;
+}
+
+.nav-menu a {
+    color: #ffffff;
+}
+
+/* HARGA RUMAH */
+.price {
+    color: #b68a36;
+    font-weight: bold;
+}
+
+/* TOMBOL SELAIN WHATSAPP */
+.button:not(.whatsapp-button) {
+    background-color: #17365d;
+    color: #ffffff;
+}
+
+/* BAGIAN FOOTER */
+footer {
+    background-color: #102a43;
+    color: #ffffff;
+}
+
+footer p {
+    color: #ffffff;
+}
+
+/* MEMPERBAIKI TAMPILAN BAGIAN LOKASI */
+
+#lokasi {
+    background-color: #ffffff;
+    color: #263445;
+    padding: 25px;
+    margin: 25px auto;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+}
+
+#lokasi h2 {
+    color: #17365d;
+    background: transparent;
+    text-align: center;
+    font-size: 24px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid #d4af57;
+}
+
+#lokasi p {
+    color: #364152;
+    background: transparent;
+    line-height: 1.7;
+}
+
+#lokasi .map-container {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    #lokasi {
+        padding: 18px 14px;
+    }
+
+    #lokasi h2 {
+        font-size: 20px;
+    }
+}
+
+/* DENAH LOKASI PERUMAHAN */
+
+#denah-lokasi {
+    background-color: #ffffff;
+    color: #263445;
+    padding: 25px;
+    margin: 25px auto;
+    border-radius: 12px;
+    text-align: center;
+}
+
+#denah-lokasi h2 {
+    color: #17365d;
+    border-bottom: 3px solid #d4af57;
+    padding-bottom: 12px;
+}
+
+#denah-lokasi p {
+    color: #364152;
+    line-height: 1.7;
+}
+
+.siteplan-container {
+    width: 100%;
+    overflow: auto;
+    border-radius: 10px;
+}
+
+.siteplan-image {
+    display: block;
+    width: 90%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+
+/* PENGATURAN DENAH LOKASI */
+
+#denah-lokasi .denah-image,
+#denah-lokasi .siteplan-image {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+/* KHUSUS DENAH RUMAH KOMERSIAL */
+
+#denah-lokasi img[src="images/denah-komersil.jpeg"] {
+    width: 100%;
+    max-width: 620px;
+    max-height: 380px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+}
+
+/* PENYESUAIAN TAMPILAN HP */
+
+@media (max-width: 600px) {
+
+    #denah-lokasi .denah-image,
+    #denah-lokasi .siteplan-image {
+        max-height: 420px;
+    }
+
+    #denah-lokasi img[src="images/denah-komersil.jpeg"] {
+        max-width: 100%;
+        max-height: 320px;
+    }
+
+}
+/* TAMPILAN FASILITAS UMUM */
+#fasilitas-umum .fasilitas-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+#fasilitas-umum .fasilitas-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: #f3f7f5;
+    border: 1px solid #dce9e1;
+    border-radius: 10px;
+    color: #263445;
+}
+
+#fasilitas-umum .fasilitas-item strong {
+    color: #174b38;
+    white-space: nowrap;
+}
+
+#fasilitas-umum .catatan-fasilitas {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #666666;
+}
+
+@media (max-width: 600px) {
+    #fasilitas-umum .fasilitas-list {
+        grid-template-columns: 1fr;
+    }
+}
+/* TOMBOL WHATSAPP MENGAMBANG */
+.floating-whatsapp {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 12px 18px;
+    background-color: #168b50;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    font-size: 13px;
+}
+
+.floating-whatsapp strong {
+    font-size: 15px;
+}
+
+.floating-whatsapp:hover {
+    background-color: #116c3e;
+}
+
+@media (max-width: 600px) {
+    .floating-whatsapp {
+        right: 12px;
+        bottom: 12px;
+    }
+}
